@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>GAINZ — Fitness App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0a0a0a;
+  --bg2:#141414;
+  --bg3:#1e1e1e;
+  --card:#1a1a1a;
+  --border:rgba(255,255,255,0.07);
+  --accent:#E8FF3A;
+  --accent2:#FF4C1C;
+  --text:#f0f0f0;
+  --muted:#888;
+  --radius:12px;
+}
+html{height:100%;overflow:hidden;}
+body{
+  font-family:'Barlow',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  max-width:430px;
+  margin:0 auto;
+  position:relative;
+}
+
+/* SCROLLABLE CONTENT */
+.screen{
+  flex:1;
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding-bottom:80px;
+  display:none;
+  scrollbar-width:none;
+}
+.screen::-webkit-scrollbar{display:none;}
+.screen.active{display:block;}
+
+/* TOP BAR */
+.topbar{
+  padding:1rem 1.25rem 0.75rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-shrink:0;
+}
+.topbar-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.8rem;
+  letter-spacing:0.05em;
+  color:var(--accent);
+  line-height:1;
+}
+.topbar-sub{
+  font-size:0.7rem;
+  color:var(--muted);
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+}
+.streak-badge{
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:0.4rem 0.85rem;
+  font-size:0.78rem;
+  color:var(--accent);
+  font-weight:600;
+  letter-spacing:0.05em;
+}
+
+/* BOTTOM NAV */
+.bottom-nav{
+  display:flex;
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  flex-shrink:0;
+  position:relative;
+  z-index:10;
+}
+.nav-btn{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  padding:0.7rem 0.5rem;
+  background:none;
+  border:none;
+  color:var(--muted);
+  cursor:pointer;
+  transition:color 0.2s;
+  font-family:'Barlow',sans-serif;
+}
+.nav-btn.active{color:var(--accent);}
+.nav-btn svg{width:22px;height:22px;fill:currentColor;}
+.nav-label{font-size:0.62rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;}
+
+/* SECTION HEADER */
+.sec-header{padding:0 1.25rem 1rem;}
+.sec-tag{font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:0.3rem;}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:0.04em;line-height:1;}
+.sec-title span{color:var(--accent2);}
+
+/* CARDS */
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1.25rem;
+  margin:0 1.25rem 1rem;
+}
+
+/* HOME SCREEN */
+.hero-strip{
+  margin:0 1.25rem 1rem;
+  background:var(--accent);
+  border-radius:var(--radius);
+  padding:1.5rem;
+  color:#000;
+  position:relative;
+  overflow:hidden;
+}
+.hero-strip::after{
+  content:'💪';
+  position:absolute;
+  right:-10px;top:-10px;
+  font-size:5rem;
+  opacity:0.15;
+}
+.hero-strip-tag{font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:700;margin-bottom:0.4rem;color:rgba(0,0,0,0.6);}
+.hero-strip-title{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:0.04em;line-height:1.1;margin-bottom:0.8rem;}
+.hero-strip-btn{
+  display:inline-block;
+  background:#000;
+  color:var(--accent);
+  font-size:0.75rem;
+  font-weight:600;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  padding:0.5rem 1.2rem;
+  border-radius:6px;
+  border:none;
+  cursor:pointer;
+  font-family:'Barlow',sans-serif;
+}
+
+.quick-stats{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:0.75rem;
+  margin:0 1.25rem 1rem;
+}
+.qs{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1rem 0.75rem;
+  text-align:center;
+}
+.qs-val{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--accent);line-height:1;}
+.qs-label{font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-top:3px;}
+
+.today-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0.85rem 0;
+  border-bottom:1px solid var(--border);
+}
+.today-row:last-child{border-bottom:none;}
+.today-ex{font-size:0.92rem;font-weight:500;}
+.today-sets{font-size:0.78rem;color:var(--muted);}
+.today-check{
+  width:28px;height:28px;
+  border-radius:50%;
+  border:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  transition:all 0.2s;
+  flex-shrink:0;
+}
+.today-check.done{background:var(--accent);border-color:var(--accent);}
+.today-check svg{width:14px;height:14px;fill:#000;display:none;}
+.today-check.done svg{display:block;}
+
+/* WORKOUT SCREEN */
+.muscle-tabs{
+  display:flex;
+  gap:0.5rem;
+  padding:0 1.25rem 1rem;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.muscle-tabs::-webkit-scrollbar{display:none;}
+.mtab{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:0.4rem 1rem;
+  font-size:0.75rem;
+  font-weight:600;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  color:var(--muted);
+  cursor:pointer;
+  white-space:nowrap;
+  border:none;
+  font-family:'Barlow',sans-serif;
+  transition:all 0.2s;
+}
+.mtab.active{background:var(--accent);color:#000;}
+
+.ex-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  margin:0 1.25rem 0.85rem;
+  overflow:hidden;
+}
+.ex-card-top{
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  padding:1rem 1.25rem;
+}
+.ex-icon{
+  width:48px;height:48px;
+  border-radius:10px;
+  background:var(--bg3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;
+  flex-shrink:0;
+}
+.ex-name{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:0.03em;}
+.ex-meta{font-size:0.75rem;color:var(--muted);margin-top:2px;}
+.ex-badge{
+  margin-left:auto;
+  background:var(--bg3);
+  border-radius:6px;
+  padding:0.3rem 0.6rem;
+  font-size:0.68rem;
+  font-weight:700;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--accent2);
+  flex-shrink:0;
+}
+.ex-steps{
+  padding:0 1.25rem 1rem;
+  display:none;
+}
+.ex-steps.open{display:block;}
+.ex-step{
+  display:flex;
+  gap:0.75rem;
+  margin-bottom:0.6rem;
+  font-size:0.83rem;
+  line-height:1.5;
+  color:rgba(240,240,240,0.8);
+}
+.step-num{
+  width:20px;height:20px;
+  border-radius:50%;
+  background:var(--accent);
+  color:#000;
+  font-size:0.65rem;
+  font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  margin-top:2px;
+}
+.ex-card-btn{
+  width:100%;
+  background:none;
+  border:none;
+  border-top:1px solid var(--border);
+  padding:0.65rem;
+  color:var(--accent);
+  font-size:0.75rem;
+  font-weight:600;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  cursor:pointer;
+  font-family:'Barlow',sans-serif;
+  transition:background 0.2s;
+}
+.ex-card-btn:hover{background:var(--bg3);}
+
+/* MACRO SCREEN */
+.macro-form{
+  margin:0 1.25rem 1rem;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1.25rem;
+}
+.form-row{margin-bottom:1rem;}
+.form-label{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:0.4rem;display:block;}
+.form-input{
+  width:100%;
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:0.7rem 1rem;
+  color:var(--text);
+  font-size:0.95rem;
+  font-family:'Barlow',sans-serif;
+  outline:none;
+  transition:border-color 0.2s;
+}
+.form-input:focus{border-color:var(--accent);}
+.form-select{
+  width:100%;
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:0.7rem 1rem;
+  color:var(--text);
+  font-size:0.95rem;
+  font-family:'Barlow',sans-serif;
+  outline:none;
+  appearance:none;
+}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1rem;}
+.calc-btn{
+  width:100%;
+  background:var(--accent);
+  color:#000;
+  border:none;
+  border-radius:8px;
+  padding:0.85rem;
+  font-size:0.85rem;
+  font-weight:700;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  cursor:pointer;
+  font-family:'Barlow',sans-serif;
+  transition:opacity 0.2s;
+}
+.calc-btn:hover{opacity:0.85;}
+
+.macro-results{
+  margin:0 1.25rem 1rem;
+  display:none;
+}
+.macro-results.show{display:block;}
+.macro-bar-wrap{margin-bottom:1.2rem;}
+.macro-bar-label{
+  display:flex;justify-content:space-between;
+  font-size:0.8rem;margin-bottom:0.4rem;
+}
+.macro-bar-name{font-weight:600;}
+.macro-bar-val{color:var(--muted);}
+.macro-bar-bg{height:10px;background:var(--bg3);border-radius:10px;overflow:hidden;}
+.macro-bar-fill{height:100%;border-radius:10px;transition:width 0.8s ease;}
+.bar-protein{background:#E8FF3A;}
+.bar-carbs{background:#FF4C1C;}
+.bar-fat{background:#4C9EFF;}
+.macro-cals{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1.25rem;
+  text-align:center;
+  margin-bottom:1rem;
+}
+.cals-num{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--accent);line-height:1;}
+.cals-label{font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.15em;}
+.macro-trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.75rem;margin-bottom:1rem;}
+.macro-box{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1rem 0.75rem;
+  text-align:center;
+}
+.macro-box-val{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;line-height:1;}
+.macro-box-val.p{color:var(--accent);}
+.macro-box-val.c{color:var(--accent2);}
+.macro-box-val.f{color:#4C9EFF;}
+.macro-box-label{font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-top:3px;}
+
+/* MEAL SCREEN */
+.meal-day{margin:0 1.25rem 1.25rem;}
+.meal-day-label{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.8rem;font-weight:700;
+  letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:0.6rem;
+}
+.meal-item{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1rem 1.25rem;
+  margin-bottom:0.6rem;
+  display:flex;
+  align-items:center;
+  gap:1rem;
+}
+.meal-emoji{font-size:1.6rem;flex-shrink:0;}
+.meal-info{flex:1;}
+.meal-name{font-weight:600;font-size:0.92rem;margin-bottom:2px;}
+.meal-macros{font-size:0.75rem;color:var(--muted);}
+.meal-cal{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.2rem;
+  color:var(--accent);
+  flex-shrink:0;
+}
+
+/* PROGRESS SCREEN */
+.progress-hero{
+  margin:0 1.25rem 1rem;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1.5rem;
+}
+.weight-display{
+  display:flex;align-items:baseline;gap:0.4rem;margin-bottom:1rem;
+}
+.weight-num{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;color:var(--accent);line-height:1;}
+.weight-unit{font-size:1rem;color:var(--muted);}
+.weight-change{
+  font-size:0.8rem;
+  color:#4ade80;
+  font-weight:600;
+  margin-bottom:1rem;
+}
+.mini-chart{
+  height:80px;
+  display:flex;
+  align-items:flex-end;
+  gap:6px;
+}
+.bar-col{
+  flex:1;
+  border-radius:4px 4px 0 0;
+  background:var(--bg3);
+  position:relative;
+  transition:background 0.2s;
+}
+.bar-col.highlight{background:var(--accent);}
+.bar-col-label{
+  position:absolute;
+  bottom:-18px;
+  left:50%;transform:translateX(-50%);
+  font-size:0.6rem;color:var(--muted);white-space:nowrap;
+}
+
+.log-form{
+  margin:0 1.25rem 1rem;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1.25rem;
+}
+.log-row{display:grid;grid-template-columns:1fr auto;gap:0.75rem;align-items:flex-end;}
+.log-btn{
+  background:var(--accent);
+  color:#000;
+  border:none;
+  border-radius:8px;
+  padding:0.7rem 1.2rem;
+  font-size:0.8rem;
+  font-weight:700;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  cursor:pointer;
+  font-family:'Barlow',sans-serif;
+  white-space:nowrap;
+}
+
+.pb-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin:0 1.25rem 1rem;}
+.pb-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1rem;
+}
+.pb-ex{font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.4rem;}
+.pb-val{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--text);line-height:1;}
+.pb-unit{font-size:0.8rem;color:var(--muted);}
+.pb-new{color:var(--accent);font-size:0.65rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin-top:3px;}
+
+/* ANIMATIONS */
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.screen.active > *{animation:fadeIn 0.3s ease both;}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div>
+    <div class="topbar-logo">GAINZ</div>
+    <div class="topbar-sub">Build Muscle · Track Progress</div>
+  </div>
+  <div class="streak-badge">🔥 7 Day Streak</div>
+</div>
+
+<!-- SCREENS -->
+
+<!-- HOME -->
+<div class="screen active" id="screen-home">
+  <div class="hero-strip">
+    <div class="hero-strip-tag">Today's Plan</div>
+    <div class="hero-strip-title">CHEST &amp;<br>TRICEPS DAY</div>
+    <button class="hero-strip-btn" onclick="goTo('workouts')">Start Workout →</button>
+  </div>
+
+  <div class="quick-stats">
+    <div class="qs">
+      <div class="qs-val">2,450</div>
+      <div class="qs-label">Calories</div>
+    </div>
+    <div class="qs">
+      <div class="qs-val">185g</div>
+      <div class="qs-label">Protein</div>
+    </div>
+    <div class="qs">
+      <div class="qs-val">4</div>
+      <div class="qs-label">Workouts</div>
+    </div>
+  </div>
+
+  <div class="sec-header">
+    <div class="sec-tag">Today's Exercises</div>
+    <div class="sec-title">Check <span>Off</span> As You Go</div>
+  </div>
+
+  <div class="card">
+    <div class="today-row">
+      <div>
+        <div class="today-ex">Bench Press</div>
+        <div class="today-sets">4 sets × 8 reps · 80kg</div>
+      </div>
+      <div class="today-check" onclick="toggleCheck(this)">
+        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+      </div>
+    </div>
+    <div class="today-row">
+      <div>
+        <div class="today-ex">Incline Dumbbell Press</div>
+        <div class="today-sets">3 sets × 10 reps · 30kg</div>
+      </div>
+      <div class="today-check" onclick="toggleCheck(this)">
+        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+      </div>
+    </div>
+    <div class="today-row">
+      <div>
+        <div class="today-ex">Cable Tricep Pushdown</div>
+        <div class="today-sets">3 sets × 12 reps · 25kg</div>
+      </div>
+      <div class="today-check" onclick="toggleCheck(this)">
+        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+      </div>
+    </div>
+    <div class="today-row">
+      <div>
+        <div class="today-ex">Chest Fly (Machine)</div>
+        <div class="today-sets">3 sets × 12 reps · 40kg</div>
+      </div>
+      <div class="today-check" onclick="toggleCheck(this)">
+        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WORKOUTS -->
+<div class="screen" id="screen-workouts">
+  <div class="sec-header">
+    <div class="sec-tag">Exercise Library</div>
+    <div class="sec-title">Workout <span>Tutorials</span></div>
+  </div>
+
+  <div class="muscle-tabs">
+    <button class="mtab active" onclick="filterMuscle('all',this)">All</button>
+    <button class="mtab" onclick="filterMuscle('chest',this)">Chest</button>
+    <button class="mtab" onclick="filterMuscle('back',this)">Back</button>
+    <button class="mtab" onclick="filterMuscle('legs',this)">Legs</button>
+    <button class="mtab" onclick="filterMuscle('shoulders',this)">Shoulders</button>
+    <button class="mtab" onclick="filterMuscle('arms',this)">Arms</button>
+  </div>
+
+  <div id="exercise-list">
+
+    <div class="ex-card" data-muscle="chest">
+      <div class="ex-card-top">
+        <div class="ex-icon">🏋️</div>
+        <div>
+          <div class="ex-name">Bench Press</div>
+          <div class="ex-meta">Chest · Compound · Barbell</div>
+        </div>
+        <div class="ex-badge">Mass Builder</div>
+      </div>
+      <div class="ex-steps" id="steps-1">
+        <div class="ex-step"><div class="step-num">1</div><div>Lie flat on the bench, feet planted firmly on the floor. Grip the barbell slightly wider than shoulder-width.</div></div>
+        <div class="ex-step"><div class="step-num">2</div><div>Unrack the bar and hold it directly above your chest with arms fully extended.</div></div>
+        <div class="ex-step"><div class="step-num">3</div><div>Lower the bar slowly to your mid-chest in 2–3 seconds, keeping elbows at ~45°.</div></div>
+        <div class="ex-step"><div class="step-num">4</div><div>Press the bar back up explosively, fully extending your arms. Squeeze your chest at the top.</div></div>
+        <div class="ex-step"><div class="step-num">5</div><div>Recommended: 4 sets × 6–10 reps. Rest 2–3 min between sets.</div></div>
+      </div>
+      <button class="ex-card-btn" onclick="toggleSteps('steps-1',this)">▼ View Tutorial</button>
+    </div>
+
+    <div class="ex-card" data-muscle="back">
+      <div class="ex-card-top">
+        <div class="ex-icon">🦾</div>
+        <div>
+          <div class="ex-name">Deadlift</div>
+          <div class="ex-meta">Back · Compound · Barbell</div>
+        </div>
+        <div class="ex-badge">King Lift</div>
+      </div>
+      <div class="ex-steps" id="steps-2">
+        <div class="ex-step"><div class="step-num">1</div><div>Stand with feet hip-width apart, bar over mid-foot. Hinge at hips and grip bar just outside your legs.</div></div>
+        <div class="ex-step"><div class="step-num">2</div><div>Take a deep breath, brace your core hard. Flatten your back — no rounding.</div></div>
+        <div class="ex-step"><div class="step-num">3</div><div>Push the floor away (think leg press) as you pull the bar up, keeping it close to your body.</div></div>
+        <div class="ex-step"><div class="step-num">4</div><div>Lock out hips and knees at the top. Squeeze glutes. Do not hyperextend your back.</div></div>
+        <div class="ex-step"><div class="step-num">5</div><div>Lower the bar with control. Recommended: 3 sets × 4–6 reps. Rest 3–4 min.</div></div>
+      </div>
+      <button class="ex-card-btn" onclick="toggleSteps('steps-2',this)">▼ View Tutorial</button>
+    </div>
+
+    <div class="ex-card" data-muscle="legs">
+      <div class="ex-card-top">
+        <div class="ex-icon">🦵</div>
+        <div>
+          <div class="ex-name">Barbell Squat</div>
+          <div class="ex-meta">Legs · Compound · Barbell</div>
+        </div>
+        <div class="ex-badge">Mass Builder</div>
+      </div>
+      <div class="ex-steps" id="steps-3">
+        <div class="ex-step"><div class="step-num">1</div><div>Set the bar on your traps (high bar) or rear delts (low bar). Stand feet shoulder-width, toes slightly out.</div></div>
+        <div class="ex-step"><div class="step-num">2</div><div>Brace core and take a big breath. Begin descending by pushing knees out over toes.</div></div>
+        <div class="ex-step"><div class="step-num">3</div><div>Squat until thighs are parallel or below. Keep chest up and back neutral throughout.</div></div>
+        <div class="ex-step"><div class="step-num">4</div><div>Drive up through your heels, squeezing glutes at the top. Do not cave knees inward.</div></div>
+        <div class="ex-step"><div class="step-num">5</div><div>Recommended: 4 sets × 6–10 reps. Rest 2–3 min between sets.</div></div>
+      </div>
+      <button class="ex-card-btn" onclick="toggleSteps('steps-3',this)">▼ View Tutorial</button>
+    </div>
+
+    <div class="ex-card" data-muscle="shoulders">
+      <div class="ex-card-top">
+        <div class="ex-icon">💪</div>
+        <div>
+          <div class="ex-name">Overhead Press</div>
+          <div class="ex-meta">Shoulders · Compound · Barbell</div>
+        </div>
+        <div class="ex-badge">Strength</div>
+      </div>
+      <div class="ex-steps" id="steps-4">
+        <div class="ex-step"><div class="step-num">1</div><div>Stand with feet shoulder-width. Hold bar at collarbone height, grip just outside shoulders.</div></div>
+        <div class="ex-step"><div class="step-num">2</div><div>Brace core, squeeze glutes. Press the bar straight up, slightly back as it clears your head.</div></div>
+        <div class="ex-step"><div class="step-num">3</div><div>Lock out arms fully at the top. Bar should be directly over your heels when viewed from the side.</div></div>
+        <div class="ex-step"><div class="step-num">4</div><div>Lower under control to collarbone. Do not use leg drive (that's a push press).</div></div>
+        <div class="ex-step"><div class="step-num">5</div><div>Recommended: 3–4 sets × 6–10 reps. Rest 2 min between sets.</div></div>
+      </div>
+      <button class="ex-card-btn" onclick="toggleSteps('steps-4',this)">▼ View Tutorial</button>
+    </div>
+
+    <div class="ex-card" data-muscle="back">
+      <div class="ex-card-top">
+        <div class="ex-icon">🔙</div>
+        <div>
+          <div class="ex-name">Pull-Ups</div>
+          <div class="ex-meta">Back · Compound · Bodyweight</div>
+        </div>
+        <div class="ex-badge">Classic</div>
+      </div>
+      <div class="ex-steps" id="steps-5">
+        <div class="ex-step"><div class="step-num">1</div><div>Hang from the bar with overhand grip, hands slightly wider than shoulders. Dead hang to start.</div></div>
+        <div class="ex-step"><div class="step-num">2</div><div>Depress and retract your scapula (pull shoulder blades down and back) before pulling.</div></div>
+        <div class="ex-step"><div class="step-num">3</div><div>Drive elbows down toward your hips. Pull until chin clears the bar or chest touches it.</div></div>
+        <div class="ex-step"><div class="step-num">4</div><div>Lower slowly in 2–3 seconds. Fully extend arms at the bottom for full range of motion.</div></div>
+        <div class="ex-step"><div class="step-num">5</div><div>Recommended: 3–4 sets to near-failure. Add weight with a belt as you get stronger.</div></div>
+      </div>
+      <button class="ex-card-btn" onclick="toggleSteps('steps-5',this)">▼ View Tutorial</button>
+    </div>
+
+    <div class="ex-card" data-muscle="arms">
+      <div class="ex-card-top">
+        <div class="ex-icon">💥</div>
+        <div>
+          <div class="ex-name">Barbell Curl</div>
+          <div class="ex-meta">Biceps · Isolation · Barbell</div>
+        </div>
+        <div class="ex-badge">Isolation</div>
+      </div>
+      <div class="ex-steps" id="steps-6">
+        <div class="ex-step"><div class="step-num">1</div><div>Stand upright, hold bar with underhand grip at hip width. Elbows pinned to your sides.</div></div>
+        <div class="ex-step"><div class="step-num">2</div><div>Curl the bar up by flexing your biceps. Keep elbows stationary — don't swing.</div></div>
+        <div class="ex-step"><div class="step-num">3</div><div>Squeeze hard at the top. Forearms should be past vertical.</div></div>
+        <div class="ex-step"><div class="step-num">4</div><div>Lower slowly in 3 seconds. Full extension at the bottom for maximum stretch.</div></div>
+        <div class="ex-step"><div class="step-num">5</div><div>Recommended: 3 sets × 10–15 reps. Rest 60–90 sec between sets.</div></div>
+      </div>
+      <button class="ex-card-btn" onclick="toggleSteps('steps-6',this)">▼ View Tutorial</button>
+    </div>
+
+    <div class="ex-card" data-muscle="chest">
+      <div class="ex-card-top">
+        <div class="ex-icon">🔺</div>
+        <div>
+          <div class="ex-name">Incline DB Press</div>
+          <div class="ex-meta">Upper Chest · Compound · Dumbbell</div>
+        </div>
+        <div class="ex-badge">Hypertrophy</div>
+      </div>
+      <div class="ex-steps" id="steps-7">
+        <div class="ex-step"><div class="step-num">1</div><div>Set bench to 30–45°. Hold dumbbells at shoulder level, palms facing forward.</div></div>
+        <div class="ex-step"><div class="step-num">2</div><div>Press the dumbbells up and slightly inward, stopping just before elbows lock out.</div></div>
+        <div class="ex-step"><div class="step-num">3</div><div>Lower with control, letting elbows flare to ~75°. Feel the upper chest stretch at the bottom.</div></div>
+        <div class="ex-step"><div class="step-num">4</div><div>Recommended: 3 sets × 10–12 reps. Great for upper chest development.</div></div>
+      </div>
+      <button class="ex-card-btn" onclick="toggleSteps('steps-7',this)">▼ View Tutorial</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- MACROS -->
+<div class="screen" id="screen-macros">
+  <div class="sec-header">
+    <div class="sec-tag">Nutrition Science</div>
+    <div class="sec-title">Macro <span>Calculator</span></div>
+  </div>
+
+  <div class="macro-form">
+    <div class="form-row-2">
+      <div>
+        <label class="form-label">Weight (kg)</label>
+        <input class="form-input" type="number" id="inp-weight" placeholder="75" min="40" max="200">
+      </div>
+      <div>
+        <label class="form-label">Height (cm)</label>
+        <input class="form-input" type="number" id="inp-height" placeholder="175" min="140" max="220">
+      </div>
+    </div>
+    <div class="form-row-2">
+      <div>
+        <label class="form-label">Age</label>
+        <input class="form-input" type="number" id="inp-age" placeholder="25" min="16" max="70">
+      </div>
+      <div>
+        <label class="form-label">Sex</label>
+        <select class="form-select" id="inp-sex">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <label class="form-label">Activity Level</label>
+      <select class="form-select" id="inp-activity">
+        <option value="1.2">Sedentary (desk job, no exercise)</option>
+        <option value="1.375">Lightly active (1–3 days/week)</option>
+        <option value="1.55" selected>Moderately active (3–5 days/week)</option>
+        <option value="1.725">Very active (6–7 days/week)</option>
+        <option value="1.9">Extra active (2x/day training)</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label class="form-label">Goal</label>
+      <select class="form-select" id="inp-goal">
+        <option value="bulk">Bulk (Build Muscle +300 cal)</option>
+        <option value="maintain">Maintain</option>
+        <option value="cut">Cut (Lose Fat −400 cal)</option>
+      </select>
+    </div>
+    <button class="calc-btn" onclick="calcMacros()">Calculate My Macros</button>
+  </div>
+
+  <div class="macro-results" id="macro-results">
+    <div class="macro-cals">
+      <div class="cals-num" id="res-cals">—</div>
+      <div class="cals-label">Daily Calories</div>
+    </div>
+    <div class="macro-trio">
+      <div class="macro-box">
+        <div class="macro-box-val p" id="res-protein">—</div>
+        <div class="macro-box-label">Protein (g)</div>
+      </div>
+      <div class="macro-box">
+        <div class="macro-box-val c" id="res-carbs">—</div>
+        <div class="macro-box-label">Carbs (g)</div>
+      </div>
+      <div class="macro-box">
+        <div class="macro-box-val f" id="res-fat">—</div>
+        <div class="macro-box-label">Fat (g)</div>
+      </div>
+    </div>
+    <div class="card" style="margin:0 0 1rem;">
+      <div class="macro-bar-wrap">
+        <div class="macro-bar-label"><span class="macro-bar-name">Protein</span><span class="macro-bar-val" id="bar-p-val"></span></div>
+        <div class="macro-bar-bg"><div class="macro-bar-fill bar-protein" id="bar-protein" style="width:0%"></div></div>
+      </div>
+      <div class="macro-bar-wrap">
+        <div class="macro-bar-label"><span class="macro-bar-name">Carbs</span><span class="macro-bar-val" id="bar-c-val"></span></div>
+        <div class="macro-bar-bg"><div class="macro-bar-fill bar-carbs" id="bar-carbs" style="width:0%"></div></div>
+      </div>
+      <div class="macro-bar-wrap" style="margin-bottom:0">
+        <div class="macro-bar-label"><span class="macro-bar-name">Fat</span><span class="macro-bar-val" id="bar-f-val"></span></div>
+        <div class="macro-bar-bg"><div class="macro-bar-fill bar-fat" id="bar-fat" style="width:0%"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MEAL PLAN -->
+<div class="screen" id="screen-meals">
+  <div class="sec-header">
+    <div class="sec-tag">Muscle-Building Nutrition</div>
+    <div class="sec-title">Weekly <span>Meal Plan</span></div>
+  </div>
+
+  <div class="meal-day">
+    <div class="meal-day-label">🌅 Breakfast</div>
+    <div class="meal-item">
+      <div class="meal-emoji">🥚</div>
+      <div class="meal-info">
+        <div class="meal-name">5 Whole Eggs + Oats (80g)</div>
+        <div class="meal-macros">P: 38g · C: 54g · F: 20g</div>
+      </div>
+      <div class="meal-cal">570<br><span style="font-size:0.65rem;color:var(--muted);font-family:'Barlow',sans-serif;">kcal</span></div>
+    </div>
+    <div class="meal-item">
+      <div class="meal-emoji">🍌</div>
+      <div class="meal-info">
+        <div class="meal-name">Greek Yogurt + Banana + Honey</div>
+        <div class="meal-macros">P: 18g · C: 45g · F: 3g</div>
+      </div>
+      <div class="meal-cal">280<br><span style="font-size:0.65rem;color:var(--muted);font-family:'Barlow',sans-serif;">kcal</span></div>
+    </div>
+  </div>
+
+  <div class="meal-day">
+    <div class="meal-day-label">☀️ Lunch</div>
+    <div class="meal-item">
+      <div class="meal-emoji">🍗</div>
+      <div class="meal-info">
+        <div class="meal-name">Chicken Breast (200g) + Rice (200g) + Broccoli</div>
+        <div class="meal-macros">P: 52g · C: 70g · F: 8g</div>
+      </div>
+      <div class="meal-cal">560<br><span style="font-size:0.65rem;color:var(--muted);font-family:'Barlow',sans-serif;">kcal</span></div>
+    </div>
+  </div>
+
+  <div class="meal-day">
+    <div class="meal-day-label">🏋️ Pre-Workout</div>
+    <div class="meal-item">
+      <div class="meal-emoji">🍞</div>
+      <div class="meal-info">
+        <div class="meal-name">Whole Wheat Toast + Peanut Butter + Banana</div>
+        <div class="meal-macros">P: 14g · C: 55g · F: 16g</div>
+      </div>
+      <div class="meal-cal">420<br><span style="font-size:0.65rem;color:var(--muted);font-family:'Barlow',sans-serif;">kcal</span></div>
+    </div>
+  </div>
+
+  <div class="meal-day">
+    <div class="meal-day-label">⚡ Post-Workout</div>
+    <div class="meal-item">
+      <div class="meal-emoji">🥛</div>
+      <div class="meal-info">
+        <div class="meal-name">Whey Protein Shake + Banana + Milk</div>
+        <div class="meal-macros">P: 40g · C: 50g · F: 5g</div>
+      </div>
+      <div class="meal-cal">400<br><span style="font-size:0.65rem;color:var(--muted);font-family:'Barlow',sans-serif;">kcal</span></div>
+    </div>
+  </div>
+
+  <div class="meal-day">
+    <div class="meal-day-label">🌙 Dinner</div>
+    <div class="meal-item">
+      <div class="meal-emoji">🐟</div>
+      <div class="meal-info">
+        <div class="meal-name">Salmon (180g) + Sweet Potato + Salad</div>
+        <div class="meal-macros">P: 40g · C: 35g · F: 18g</div>
+      </div>
+      <div class="meal-cal">460<br><span style="font-size:0.65rem;color:var(--muted);font-family:'Barlow',sans-serif;">kcal</span></div>
+    </div>
+    <div class="meal-item">
+      <div class="meal-emoji">🧀</div>
+      <div class="meal-info">
+        <div class="meal-name">Cottage Cheese (200g) + Almonds</div>
+        <div class="meal-macros">P: 26g · C: 8g · F: 14g</div>
+      </div>
+      <div class="meal-cal">260<br><span style="font-size:0.65rem;color:var(--muted);font-family:'Barlow',sans-serif;">kcal</span></div>
+    </div>
+  </div>
+
+  <div class="card" style="text-align:center;">
+    <div style="font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.15em;margin-bottom:0.5rem;">Daily Totals</div>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--accent);line-height:1;">2,950 kcal</div>
+    <div style="font-size:0.82rem;color:var(--muted);margin-top:0.4rem;">P: 228g &nbsp;·&nbsp; C: 317g &nbsp;·&nbsp; F: 84g</div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="screen" id="screen-progress">
+  <div class="sec-header">
+    <div class="sec-tag">Your Journey</div>
+    <div class="sec-title">Progress <span>Tracker</span></div>
+  </div>
+
+  <div class="progress-hero">
+    <div class="weight-display">
+      <div class="weight-num" id="current-weight">75.4</div>
+      <div class="weight-unit">kg</div>
+    </div>
+    <div class="weight-change" id="weight-change">+2.4 kg since you started 💪</div>
+    <div class="mini-chart" id="mini-chart"></div>
+    <div style="display:flex;justify-content:space-around;margin-top:20px;font-size:0.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;">
+      <span>4 Wks Ago</span><span>3 Wks</span><span>2 Wks</span><span>Last Wk</span><span>Today</span>
+    </div>
+  </div>
+
+  <div class="log-form">
+    <div style="font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:0.75rem;">Log Today's Weight</div>
+    <div class="log-row">
+      <div>
+        <input class="form-input" type="number" id="weight-input" placeholder="e.g. 76.0" step="0.1" min="40" max="200">
+      </div>
+      <button class="log-btn" onclick="logWeight()">Log It</button>
+    </div>
+  </div>
+
+  <div class="sec-header" style="padding-top:0.5rem;">
+    <div class="sec-tag">Personal Bests</div>
+    <div class="sec-title">Your <span>PRs</span></div>
+  </div>
+
+  <div class="pb-grid">
+    <div class="pb-card">
+      <div class="pb-ex">Bench Press</div>
+      <div class="pb-val">100 <span class="pb-unit">kg</span></div>
+      <div class="pb-new">🏆 Best Ever</div>
+    </div>
+    <div class="pb-card">
+      <div class="pb-ex">Deadlift</div>
+      <div class="pb-val">140 <span class="pb-unit">kg</span></div>
+      <div class="pb-new">🏆 Best Ever</div>
+    </div>
+    <div class="pb-card">
+      <div class="pb-ex">Squat</div>
+      <div class="pb-val">120 <span class="pb-unit">kg</span></div>
+      <div class="pb-new">↑ +5kg this week</div>
+    </div>
+    <div class="pb-card">
+      <div class="pb-ex">OHP</div>
+      <div class="pb-val">65 <span class="pb-unit">kg</span></div>
+      <div class="pb-new">↑ +2.5kg this week</div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" id="nav-home" onclick="switchTab('home')">
+    <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    <span class="nav-label">Home</span>
+  </button>
+  <button class="nav-btn" id="nav-workouts" onclick="switchTab('workouts')">
+    <svg viewBox="0 0 24 24"><path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z"/></svg>
+    <span class="nav-label">Workout</span>
+  </button>
+  <button class="nav-btn" id="nav-macros" onclick="switchTab('macros')">
+    <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
+    <span class="nav-label">Macros</span>
+  </button>
+  <button class="nav-btn" id="nav-meals" onclick="switchTab('meals')">
+    <svg viewBox="0 0 24 24"><path d="M18.06 22.99h1.66c.84 0 1.53-.64 1.63-1.46L23 5.05h-5V1h-1.97v4.05h-4.97l.3 2.34c1.71.47 3.31 1.32 4.27 2.26 1.44 1.42 2.43 2.89 2.43 5.29v8.05zM1 21.99V21h15.03v.99c0 .55-.45 1-1.01 1H2.01c-.56 0-1.01-.45-1.01-1zm15.03-7H1v-2h15.03v2zm0-4H1v-2h15.03v2z"/></svg>
+    <span class="nav-label">Meals</span>
+  </button>
+  <button class="nav-btn" id="nav-progress" onclick="switchTab('progress')">
+    <svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+    <span class="nav-label">Progress</span>
+  </button>
+</nav>
+
+<script>
+// NAV
+function switchTab(tab) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('screen-' + tab).classList.add('active');
+  document.getElementById('nav-' + tab).classList.add('active');
+}
+function goTo(tab) { switchTab(tab); }
+
+// TODAY CHECK
+function toggleCheck(el) {
+  el.classList.toggle('done');
+}
+
+// WORKOUT FILTER
+function filterMuscle(muscle, btn) {
+  document.querySelectorAll('.mtab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.ex-card').forEach(card => {
+    if (muscle === 'all' || card.dataset.muscle === muscle) {
+      card.style.display = '';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+// EXERCISE STEPS
+function toggleSteps(id, btn) {
+  const steps = document.getElementById(id);
+  const open = steps.classList.toggle('open');
+  btn.textContent = open ? '▲ Hide Tutorial' : '▼ View Tutorial';
+}
+
+// MACRO CALC
+function calcMacros() {
+  const w = parseFloat(document.getElementById('inp-weight').value);
+  const h = parseFloat(document.getElementById('inp-height').value);
+  const a = parseFloat(document.getElementById('inp-age').value);
+  const sex = document.getElementById('inp-sex').value;
+  const act = parseFloat(document.getElementById('inp-activity').value);
+  const goal = document.getElementById('inp-goal').value;
+
+  if (!w || !h || !a) { alert('Please fill in all fields!'); return; }
+
+  let bmr = sex === 'male'
+    ? 10 * w + 6.25 * h - 5 * a + 5
+    : 10 * w + 6.25 * h - 5 * a - 161;
+
+  let tdee = Math.round(bmr * act);
+  let cals = tdee + (goal === 'bulk' ? 300 : goal === 'cut' ? -400 : 0);
+
+  const protein = Math.round(w * 2.2);
+  const fat = Math.round(cals * 0.25 / 9);
+  const carbs = Math.round((cals - protein * 4 - fat * 9) / 4);
+
+  const totalCals = protein * 4 + carbs * 4 + fat * 9;
+  const pct_p = Math.round(protein * 4 / totalCals * 100);
+  const pct_c = Math.round(carbs * 4 / totalCals * 100);
+  const pct_f = Math.round(fat * 9 / totalCals * 100);
+
+  document.getElementById('res-cals').textContent = cals.toLocaleString();
+  document.getElementById('res-protein').textContent = protein;
+  document.getElementById('res-carbs').textContent = carbs;
+  document.getElementById('res-fat').textContent = fat;
+
+  setTimeout(() => {
+    document.getElementById('bar-protein').style.width = pct_p + '%';
+    document.getElementById('bar-carbs').style.width = pct_c + '%';
+    document.getElementById('bar-fat').style.width = pct_f + '%';
+  }, 100);
+
+  document.getElementById('bar-p-val').textContent = protein + 'g (' + pct_p + '%)';
+  document.getElementById('bar-c-val').textContent = carbs + 'g (' + pct_c + '%)';
+  document.getElementById('bar-f-val').textContent = fat + 'g (' + pct_f + '%)';
+
+  document.getElementById('macro-results').classList.add('show');
+  document.getElementById('macro-results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// PROGRESS CHART
+const weightData = [73, 73.5, 74.2, 74.8, 75.4];
+function buildChart() {
+  const chart = document.getElementById('mini-chart');
+  const max = Math.max(...weightData);
+  const min = Math.min(...weightData) - 1;
+  const range = max - min;
+  chart.innerHTML = '';
+  weightData.forEach((val, i) => {
+    const pct = Math.round(((val - min) / range) * 100);
+    const col = document.createElement('div');
+    col.className = 'bar-col' + (i === weightData.length - 1 ? ' highlight' : '');
+    col.style.height = pct + '%';
+    chart.appendChild(col);
+  });
+}
+buildChart();
+
+// LOG WEIGHT
+function logWeight() {
+  const val = parseFloat(document.getElementById('weight-input').value);
+  if (!val || val < 40 || val > 200) { alert('Please enter a valid weight.'); return; }
+  weightData.push(val);
+  if (weightData.length > 5) weightData.shift();
+  document.getElementById('current-weight').textContent = val.toFixed(1);
+  const start = weightData[0];
+  const diff = (val - start).toFixed(1);
+  document.getElementById('weight-change').textContent =
+    (diff >= 0 ? '+' : '') + diff + ' kg since you started 💪';
+  buildChart();
+  document.getElementById('weight-input').value = '';
+}
+</script>
+</body>
+</html>
